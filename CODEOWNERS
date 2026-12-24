@@ -1,0 +1,11 @@
+# Files that decide what passes, and the risky paths.
+/.github/ @tarunpatnala
+/.claude/ @tarunpatnala
+/CODEOWNERS @tarunpatnala
+/scripts/check.sh @tarunpatnala
+/REVIEW.md @tarunpatnala
+/package.json @tarunpatnala
+/package-lock.json @tarunpatnala
+/src/policy/ @tarunpatnala
+/template/ @tarunpatnala
+/test/ @tarunpatnala

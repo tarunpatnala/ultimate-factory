@@ -125,7 +125,13 @@ function historyRepo(after: 'revert' | 'fix' | 'unrelated' | 'none') {
   if (after === 'revert') git(dir, 'revert', '--no-edit', sha);
   if (after === 'fix' || after === 'unrelated') {
     writeFileSync(join(dir, after === 'fix' ? 'a.js' : 'b.js'), 'three\n');
-    git(dir, 'commit', '-qam', 'fix: off-by-one in the date parser');
+    // Only fixes committed within 14 days of the merge count, so date this one from NOW, not today.
+    process.env.GIT_COMMITTER_DATE = day(2);
+    try {
+      git(dir, 'commit', '-qam', 'fix: off-by-one in the date parser');
+    } finally {
+      delete process.env.GIT_COMMITTER_DATE;
+    }
   }
   return { dir, sha };
 }
