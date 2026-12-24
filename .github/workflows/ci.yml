@@ -18,8 +18,5 @@ jobs:
         with: { node-version: "${{ matrix.node }}" }
       - run: git config --global user.name ci && git config --global user.email ci@example.com
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run test:shell
+      - run: bash scripts/check.sh
       - run: npx --yes @fission-ai/openspec@2 validate build-ultimate-factory || true

@@ -1,7 +1,7 @@
 # Contributor guidance (ultimate-factory)
 
 - Language: TypeScript (strict), Node >= 20.10, ESM. Runtime deps are deliberately two: `yaml`, `picomatch`.
-- Build/test: `npm run lint && npm run typecheck && npm test && npm run test:shell`.
+- Build/test: `bash scripts/check.sh`. CI runs the same script.
 - Stage output goes through `src/util/output.ts`; logs through `src/util/log.ts`. No `console.log` in `src/`.
 - Every git call uses `runGit` (`src/util/git.ts`) so repository hooks never run in the factory process.
 - Anything that executes repository code must use `ctx.codeEnv` (secrets stripped) and be followed by a policy re-check.
